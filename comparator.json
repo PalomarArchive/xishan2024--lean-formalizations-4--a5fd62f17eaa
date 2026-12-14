@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Vienna15.spectralCriterion",
+    "Vienna15.schurExpansion",
+    "Vienna15.robustnessCriterion",
+    "Vienna15.robustnessThreshold",
+    "Vienna15.productMomentBounds",
+    "Vienna15.finiteSignSearch",
+    "Vienna15.momentBounds",
+    "Vienna15.schurUniqueness",
+    "Vienna15.momentCriteria",
+    "Vienna15.localDimensionOne",
+    "Vienna15.uniformLogError",
+    "Vienna27BPalomar.theoremOne"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

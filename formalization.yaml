@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Vienna Open Quantum Problems 15 and 27.B
+  description: Finite polynomial criteria for absolute separability from spectrum in bipartite systems
+    (Problem 15), and the optimal CGLMP value and the common Fourier-phase equality criterion for
+    general POVMs on maximally entangled states (Problem 27.B).
+  authors:
+  - Yu-Xuan Zhang
+  license: MIT
+  responsible_maintainers:
+  - Yu-Xuan Zhang
+classification:
+  arxiv:
+  - quant-ph
+  msc2020:
+  - 81P40
+  - 81P45
+sources:
+- title: A Finite Polynomial Criterion for Absolute Separability from Spectrum
+  authors:
+  - Yu-Xuan Zhang
+  id: doi:10.5281/zenodo.25183734
+  type: technical-note
+  location: https://doi.org/10.5281/zenodo.25183734
+  relationship: formalizes
+  note: Theorems 1 and 2, including equations (1) and (2) and the finite stopping criterion.
+- title: Optimal CGLMP measurements among general POVMs
+  authors:
+  - Yu-Xuan Zhang
+  id: doi:10.5281/zenodo.25184997
+  type: technical-note
+  location: https://doi.org/10.5281/zenodo.25184997
+  relationship: formalizes
+  note: Theorem 1.
+status:
+  scope: Theorems 1 and 2 on absolute separability from spectrum, with the explicit characteristic
+    polynomial, Schur moments, robustness bounds and finite stopping degree. Comparator targets Theorem
+    1, including the explicit deficit and the necessary and sufficient equality criterion. The proof
+    includes the positive planar measure formula, the strip mean, the circular average, the finite
+    and large-dimension estimates and the common-unitary construction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: ChatGPT
+    tool_setup: Lean and Mathlib with AI-assisted proof development and checking.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: cloud computer
+    prompting_notes: Mathematical scope and source interpretation were guided by the maintainer.
+  spend_usd: not tracked
+  notes: The source paper and the automated Lean formalization are distinct.
+fidelity:
+  divergences: None for the compared statements relative to the cited technical notes.
+review:
+  status: maintainer-reviewed
+  notes: Reviewed by the maintainer.
+alignment:
+  statements:
+  - source: Theorem 1
+    lean: Vienna15.spectralCriterion
+    module: Vienna15Solution
+    status: proved
+    note: The characteristic polynomial is a product over spectral permutations of the two-stage Hermite
+      construction.
+  - source: Theorem 2, Schur expansion
+    lean: Vienna15.schurExpansion
+    module: Vienna15Solution
+    status: proved
+    note: The rational homogeneous polynomial has positive coefficients for every partition with at
+      most mn rows.
+  - source: Symmetric moments, generalized robustness
+    lean: Vienna15.robustnessCriterion
+    module: Vienna15Solution
+    status: proved
+    note: The maximal generalized robustness is attained and vanishes exactly on the absolutely separable
+      spectra.
+  - source: Symmetric moments, robustness thresholds
+    lean: Vienna15.robustnessThreshold
+    module: Vienna15Solution
+    status: proved
+    note: For each positive scaling factor r, the sign criterion on the scaled spectrum tests whether
+      r times the robustness factor is at most one.
+  - source: Symmetric moments, product projection
+    lean: Vienna15.productMomentBounds
+    module: Vienna15Solution
+    status: proved
+    note: The product moment is bounded below by the kth power of the product support and above by
+      that power times the product of the symmetric dimensions.
+  - source: Finite stopping, choice of degree
+    lean: Vienna15.finiteSignSearch
+    module: Vienna15Solution
+    status: proved
+    note: The first successful degree in the sign search gives either a robustness factor of one or
+      a strict power bound.
+  - source: Theorem 2, equation (2)
+    lean: Vienna15.momentBounds
+    module: Vienna15Solution
+    status: proved
+    note: The same explicit polynomial has the positive Schur expansion and both bounds for every
+      probability spectrum. The denominator has polynomial growth at fixed dimensions.
+  - source: Theorem 2, Schur coefficients
+    lean: Vienna15.schurUniqueness
+    module: Vienna15Solution
+    status: proved
+    note: The Schur expansion determines the rational coefficient of each partition uniquely.
+  - source: Theorems 1 and 2, spectral criteria and finite stopping
+    lean: Vienna15.momentCriteria
+    module: Vienna15Solution
+    status: proved
+    note: The all-degree and finite-degree tests use the same polynomial family. The stopping degree
+      is obtained by polynomial sign comparisons on rational multiples of the spectrum.
+  - source: The spectral criterion, one-dimensional subsystems
+    lean: Vienna15.localDimensionOne
+    module: Vienna15Solution
+    status: proved
+    note: Every orbit state is separable when either local dimension is one.
+  - source: Theorem 2, logarithmic error following equation (2)
+    lean: Vienna15.uniformLogError
+    module: Vienna15Solution
+    status: proved
+    note: The logarithmic error bound is uniform over all probability spectra.
+  - source: Theorem 1
+    lean: Vienna27BPalomar.theoremOne
+    module: Vienna27BSolution
+    status: proved
+    note: The explicit Bell-value deficit and the common Fourier-phase decomposition for all finite
+      dimensions.
+acknowledgements: Lean and Mathlib contributors.
