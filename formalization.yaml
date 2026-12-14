@@ -3,8 +3,10 @@ version: v0.4
 project:
   name: Vienna Open Quantum Problems 15 and 27.B
   description: Finite polynomial criteria for absolute separability from spectrum in bipartite systems
-    (Problem 15), and the optimal CGLMP value and the common Fourier-phase equality criterion for
-    general POVMs on maximally entangled states (Problem 27.B).
+    (Problem 15), and a Fourier-phase upper bound on the CGLMP Bell value for general POVMs on
+    maximally entangled states in every allowed finite local dimension (Problem 27.B).
+    Equality holds exactly for a common Fourier-phase realization of all four measurements,
+    and requires the number of outcomes to divide the local dimension.
   authors:
   - Yu-Xuan Zhang
   license: MIT
